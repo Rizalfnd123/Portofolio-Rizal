@@ -1,108 +1,462 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rizal Efendi | Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .glass {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .glass:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(59, 130, 246, 0.5); /* Blue border on hover */
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1a">
+    <meta name="description" content="Portfolio Rizal Efendi - Web Developer, System Developer, and Digital Creator.">
+    <title>Rizal Efendi | Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        dark: '#080d1a'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #080d1a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.035);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.065);
+            border-color: rgba(96, 165, 250, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .gradient-text {
+            background: linear-gradient(110deg, #60a5fa, #34d399, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            top: -100px;
+            right: -100px;
+            background: var(--glow-color, rgba(59,130,246,.15));
+            filter: blur(70px);
+            border-radius: 50%;
+            transition: all .5s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scale(1.8);
+        }
+
+        .project-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.08);
+        }
+
+        .tag {
+            padding: 7px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.06);
+            color: #94a3b8;
+            border: 1px solid rgba(255,255,255,.06);
+        }
+
+        .fade-up {
+            animation: fadeUp .9s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: .15s; }
+        .delay-2 { animation-delay: .3s; }
+        .delay-3 { animation-delay: .45s; }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #34d399;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #34d399;
+        }
+    </style>
 </head>
-<body class="bg-[#0f172a] text-slate-200 min-h-screen">
 
-  <header class="relative py-24 overflow-hidden">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] -z-10"></div>
-    
-    <div class="max-w-4xl mx-auto text-center px-6">
-      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
-        Rizal Efendi
-      </h1>
-      <p class="mt-6 text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-        Seorang Web Developer yang berfokus pada pembangunan sistem informasi yang efisien dan modern. 🚀
-      </p>
-      <div class="mt-10 flex justify-center gap-4">
-        <div class="h-1 w-20 bg-blue-500 rounded-full"></div>
-      </div>
-    </div>
-  </header>
+<body class="min-h-screen">
 
-  <main class="max-w-5xl mx-auto px-6 pb-24">
-    <div class="flex items-center gap-4 mb-12">
-      <h2 class="text-3xl font-bold text-white whitespace-nowrap">Featured Projects</h2>
-      <div class="h-[1px] w-full bg-slate-800"></div>
-    </div>
-    
-    <div class="grid gap-8 md:grid-cols-2">
-      <a href="https://sippmas.informatik.my.id" target="_blank" class="glass group p-8 rounded-3xl transition-all duration-300 hover:-translate-y-2 block">
-        <div class="flex justify-between items-start mb-4">
-            <span class="text-xs font-bold tracking-widest uppercase text-blue-400">Web System</span>
-            <svg class="w-5 h-5 text-slate-500 group-hover:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-        </div>
-        <h3 class="text-2xl font-bold mb-3 group-hover:text-white transition-colors">Sippmas Prodi PIF</h3>
-        <p class="text-slate-400 leading-relaxed mb-6">Sistem informasi penelitian dan pengabdian masyarakat untuk UTM. Membantu digitalisasi data akademik.</p>
-        <div class="flex gap-2">
-            <span class="px-3 py-1 bg-slate-800 rounded-full text-[10px] font-semibold text-slate-300 uppercase">Education</span>
-            <span class="px-3 py-1 bg-slate-800 rounded-full text-[10px] font-semibold text-slate-300 uppercase">Management</span>
-        </div>
-      </a>
+    <!-- Background Glow -->
+    <div class="glow w-96 h-96 bg-blue-600/20 top-0 left-1/4"></div>
+    <div class="glow w-96 h-96 bg-emerald-500/10 top-[500px] right-0"></div>
+    <div class="glow w-80 h-80 bg-purple-600/10 bottom-0 left-0"></div>
 
-      <a href="https://smekda.informatik.my.id" target="_blank" class="glass group p-8 rounded-3xl transition-all duration-300 hover:-translate-y-2 block">
-        <div class="flex justify-between items-start mb-4">
-            <span class="text-xs font-bold tracking-widest uppercase text-emerald-400">LMS Platform</span>
-            <svg class="w-5 h-5 text-slate-500 group-hover:text-emerald-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-        </div>
-        <h3 class="text-2xl font-bold mb-3 group-hover:text-white transition-colors">SI Smekda</h3>
-        <p class="text-slate-400 leading-relaxed mb-6">Sistem manajemen pembelajaran kejuruan (LMS) khusus untuk SMKN 2 Sampang guna efisiensi KBM.</p>
-        <div class="flex gap-2">
-            <span class="px-3 py-1 bg-slate-800 rounded-full text-[10px] font-semibold text-slate-300 uppercase">Learning</span>
-            <span class="px-3 py-1 bg-slate-800 rounded-full text-[10px] font-semibold text-slate-300 uppercase">PHP</span>
-        </div>
-      </a>
+    <!-- Navigation -->
+    <nav class="max-w-6xl mx-auto px-6 pt-8">
+        <div class="glass rounded-2xl px-6 py-4 flex items-center justify-between">
+            <a href="#" class="font-extrabold text-lg tracking-tight">
+                R<span class="text-blue-400">.</span>EF
+            </a>
 
-      <a href="https://rizalfnd123.github.io/Ojek-Pelosok/" target="_blank" class="glass group p-8 rounded-3xl transition-all duration-300 hover:-translate-y-2 block">
-        <div class="flex justify-between items-start mb-4">
-            <span class="text-xs font-bold tracking-widest uppercase text-orange-400">Landing Page</span>
-            <svg class="w-5 h-5 text-slate-500 group-hover:text-orange-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+                <span class="status-dot"></span>
+                Portfolio
+            </div>
         </div>
-        <h3 class="text-2xl font-bold mb-3 group-hover:text-white transition-colors">Ojek Pelosok</h3>
-        <p class="text-slate-400 leading-relaxed mb-6">Website profil perusahaan jasa transportasi lokal UTM dengan desain interaktif dan responsif.</p>
-        <div class="flex gap-2">
-            <span class="px-3 py-1 bg-slate-800 rounded-full text-[10px] font-semibold text-slate-300 uppercase">Branding</span>
-            <span class="px-3 py-1 bg-slate-800 rounded-full text-[10px] font-semibold text-slate-300 uppercase">HTML/CSS</span>
-        </div>
-      </a>
+    </nav>
 
-      <a href="https://pemira.informatik.my.id" target="_blank" class="glass group p-8 rounded-3xl transition-all duration-300 hover:-translate-y-2 block">
-        <div class="flex justify-between items-start mb-4">
-            <span class="text-xs font-bold tracking-widest uppercase text-purple-400">Voting App</span>
-            <svg class="w-5 h-5 text-slate-500 group-hover:text-purple-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-        </div>
-        <h3 class="text-2xl font-bold mb-3 group-hover:text-white transition-colors">Pemira GenBI UTM</h3>
-        <p class="text-slate-400 leading-relaxed mb-6">Platform pemilihan umum elektronik untuk organisasi GenBI wilayah Madura yang aman dan real-time.</p>
-        <div class="flex gap-2">
-            <span class="px-3 py-1 bg-slate-800 rounded-full text-[10px] font-semibold text-slate-300 uppercase">E-Voting</span>
-            <span class="px-3 py-1 bg-slate-800 rounded-full text-[10px] font-semibold text-slate-300 uppercase">Database</span>
-        </div>
-      </a>
-    </div>
-  </main>
+    <!-- Hero Section -->
+    <header class="relative pt-28 pb-24 px-6">
+        <div class="max-w-4xl mx-auto text-center">
 
-  <footer class="text-center py-12 border-t border-slate-900 bg-[#0c1220]">
-    <p class="text-slate-500 text-sm">
-      &copy; 2025 Rizal Efendi. Crafted with Tailwind CSS.
-    </p>
-  </footer>
+            <div class="fade-up inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8">
+                <span class="status-dot"></span>
+                <span class="text-xs text-slate-300 font-medium tracking-wide">
+                    WEB DEVELOPER & DIGITAL CREATOR
+                </span>
+            </div>
+
+            <h1 class="fade-up delay-1 text-5xl md:text-7xl font-extrabold tracking-tight leading-tight">
+                Rizal <span class="gradient-text">Efendi.</span>
+            </h1>
+
+            <p class="fade-up delay-2 mt-7 text-base md:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Building modern digital experiences and efficient information systems.
+                Turning ideas into functional, elegant, and impactful solutions.
+            </p>
+
+            <div class="fade-up delay-3 mt-10 flex justify-center items-center gap-3">
+                <div class="h-1 w-12 rounded-full bg-blue-500"></div>
+                <div class="h-1 w-5 rounded-full bg-emerald-400"></div>
+                <div class="h-1 w-2 rounded-full bg-purple-400"></div>
+            </div>
+
+            <p class="mt-5 text-xs tracking-[3px] text-slate-600 uppercase">
+                Code · Creativity · Innovation
+            </p>
+        </div>
+    </header>
+
+    <!-- Projects -->
+    <main class="max-w-6xl mx-auto px-6 pb-28">
+
+        <div class="flex items-end justify-between gap-4 mb-10">
+            <div>
+                <p class="text-blue-400 text-xs font-bold tracking-[3px] uppercase mb-3">
+                    Selected Works
+                </p>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">
+                    Featured Projects<span class="text-blue-400">.</span>
+                </h2>
+                <p class="text-sm text-slate-500 mt-3">
+                    A collection of systems and digital experiences.
+                </p>
+            </div>
+
+            <span class="hidden sm:block text-xs text-slate-600 tracking-widest">
+                04 PROJECTS
+            </span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <!-- Project 1 -->
+            <a href="https://inventoryasset-reethau.site/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="glass project-card rounded-3xl p-7 md:p-8 block"
+               style="--glow-color: rgba(34,197,94,.2)">
+
+                <div class="relative z-10">
+
+                    <div class="flex justify-between items-start mb-8">
+                        <div class="project-icon text-emerald-400">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                      d="M3 7l9-4 9 4-9 4-9-4zm0 0v10l9 4 9-4V7M12 11v10"/>
+                            </svg>
+                        </div>
+
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">
+                            Inventory System
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-3">
+                        Reethau Inventory
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed mb-7">
+                        Sistem management supply dan logistik PT Reethau Energi Terbarukan.
+                        Dirancang untuk membantu pengelolaan persediaan, monitoring stok,
+                        dan efisiensi operasional perusahaan.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="tag">INVENTORY</span>
+                        <span class="tag">LOGISTICS</span>
+                        <span class="tag">MANAGEMENT</span>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-white/10 pt-5">
+                        <span class="text-xs text-slate-500">PT Reethau Energi Terbarukan</span>
+                        <span class="text-sm text-emerald-400 font-semibold flex items-center gap-2">
+                            Explore Project
+                            <span class="text-lg">↗</span>
+                        </span>
+                    </div>
+
+                </div>
+            </a>
+
+            <!-- Project 2 -->
+            <a href="https://reethau-inventory.online/admin/login"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="glass project-card rounded-3xl p-7 md:p-8 block"
+               style="--glow-color: rgba(59,130,246,.2)">
+
+                <div class="relative z-10">
+
+                    <div class="flex justify-between items-start mb-8">
+                        <div class="project-icon text-blue-400">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                      d="M4 7h16M4 12h16M4 17h16M7 4v16m10-16v16"/>
+                            </svg>
+                        </div>
+
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-blue-400">
+                            Supply Management
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-3">
+                        Arthindo Inventory
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed mb-7">
+                        Sistem management supply dan logistik PT Arthindo Utama.
+                        Mendukung pencatatan persediaan, pengelolaan barang,
+                        serta monitoring aktivitas logistik secara digital.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="tag">INVENTORY</span>
+                        <span class="tag">SUPPLY</span>
+                        <span class="tag">LOGISTICS</span>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-white/10 pt-5">
+                        <span class="text-xs text-slate-500">PT Arthindo Utama</span>
+                        <span class="text-sm text-blue-400 font-semibold flex items-center gap-2">
+                            Explore Project
+                            <span class="text-lg">↗</span>
+                        </span>
+                    </div>
+
+                </div>
+            </a>
+
+            <!-- Project 3 -->
+            <a href="https://rizalfnd123.github.io/Ojek-Pelosok/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="glass project-card rounded-3xl p-7 md:p-8 block"
+               style="--glow-color: rgba(249,115,22,.2)">
+
+                <div class="relative z-10">
+
+                    <div class="flex justify-between items-start mb-8">
+                        <div class="project-icon text-orange-400">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                      d="M5 17h14l-2-6H7l-2 6zm2 0a2 2 0 104 0m2 0a2 2 0 104 0M8 11l2-4h4l2 4"/>
+                            </svg>
+                        </div>
+
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-orange-400">
+                            Landing Page
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-3">
+                        Ojek Pelosok
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed mb-7">
+                        Website profil perusahaan jasa transportasi lokal.
+                        Menghadirkan identitas digital dengan desain interaktif,
+                        responsif, dan pengalaman pengguna yang modern.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="tag">BRANDING</span>
+                        <span class="tag">HTML / CSS</span>
+                        <span class="tag">RESPONSIVE</span>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-white/10 pt-5">
+                        <span class="text-xs text-slate-500">Digital Experience</span>
+                        <span class="text-sm text-orange-400 font-semibold flex items-center gap-2">
+                            Explore Project
+                            <span class="text-lg">↗</span>
+                        </span>
+                    </div>
+
+                </div>
+            </a>
+
+            <!-- Project 4 -->
+            <a href="https://wedding-ngasri-yetno.vercel.app/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="glass project-card rounded-3xl p-7 md:p-8 block"
+               style="--glow-color: rgba(167,139,250,.2)">
+
+                <div class="relative z-10">
+
+                    <div class="flex justify-between items-start mb-8">
+                        <div class="project-icon text-purple-400">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                      d="M12 21s-8-4.5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 10c0 6.5-8 11-8 11z"/>
+                            </svg>
+                        </div>
+
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-purple-400">
+                            Digital Invitation
+                        </span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-white mb-3">
+                        Wedding Invitation
+                    </h3>
+
+                    <p class="text-sm text-slate-400 leading-relaxed mb-7">
+                        Website undangan pernikahan digital dengan tampilan
+                        elegan dan interaktif. Menghadirkan pengalaman undangan
+                        yang lebih praktis, modern, dan personal.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="tag">WEDDING</span>
+                        <span class="tag">WEB DESIGN</span>
+                        <span class="tag">DIGITAL</span>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-white/10 pt-5">
+                        <span class="text-xs text-slate-500">Creative Web Project</span>
+                        <span class="text-sm text-purple-400 font-semibold flex items-center gap-2">
+                            Explore Project
+                            <span class="text-lg">↗</span>
+                        </span>
+                    </div>
+
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Bottom Note -->
+        <div class="glass rounded-3xl mt-10 p-8 text-center">
+            <p class="text-xs text-blue-400 uppercase tracking-[3px] font-bold mb-4">
+                My Philosophy
+            </p>
+
+            <h3 class="text-xl md:text-2xl font-semibold text-white leading-relaxed">
+                "Great ideas deserve
+                <span class="gradient-text"> great execution.</span>"
+            </h3>
+
+            <p class="text-sm text-slate-500 mt-4">
+                Creating solutions through technology and creativity.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-[#070b14]/80">
+        <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+
+            <div>
+                <p class="font-bold text-white">
+                    Rizal Efendi<span class="text-blue-400">.</span>
+                </p>
+                <p class="text-xs text-slate-600 mt-1">
+                    Web Developer & Digital Creator
+                </p>
+            </div>
+
+            <p class="text-xs text-slate-600 text-center">
+                © 2026 Rizal Efendi. Crafted with Tailwind CSS.
+            </p>
+
+            <a href="#" class="text-xs text-slate-400 hover:text-blue-400 transition">
+                Back to top ↑
+            </a>
+
+        </div>
+    </footer>
 
 </body>
 </html>
